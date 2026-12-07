@@ -438,7 +438,7 @@ class Event:
         if self._done_event is not None:
             self._done_event.disconnect_obj(obj)
 
-    def emit(self, *args):
+    def emit(self, *args: AnyType) -> None:
         """
         Emit a new value to all connected listeners.
 
@@ -448,14 +448,14 @@ class Event:
         self._value = args
         self._slots(self, *args)
 
-    def emit_threadsafe(self, *args):
+    def emit_threadsafe(self, *args: AnyType) -> None:
         """
         Threadsafe version of :meth:`emit` that doesn't invoke the
         listeners directly but via the event loop of the main thread.
         """
         main_thread_loop().call_soon_threadsafe(self.emit, *args)
 
-    def clear(self):
+    def clear(self) -> None:
         """
         Disconnect all listeners.
         """
